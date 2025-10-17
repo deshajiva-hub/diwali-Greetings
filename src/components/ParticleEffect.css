@@ -1,0 +1,18 @@
+.particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  background: radial-gradient(circle at center, #fff4d9 0%, #ffd37b 100%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .particle-canvas {
+    width: 100vw;
+    height: 100vh;
+  }
+}
