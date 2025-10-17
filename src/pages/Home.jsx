@@ -35,11 +35,11 @@ function Home() {
           style={{ 
             margin: '18px auto',
             maxWidth: '98vw',
-            fontSize: '1.1rem',
+            fontSize: '0.92rem',
             background: '#fffbe6',
             borderRadius: '14px',
             boxShadow: '0 2px 12px #ffd36b22',
-            padding: '18px 15px',
+            padding: '30px 20px',
             color: '#7a2b00',
             minHeight: '48px',
             textAlign: 'center',
