@@ -13,7 +13,7 @@ const greetings = [
   "🎇 Crackers of happiness for you!"
 ]
 
-export default function ActionButton({ text = 'Wish', message = 'Happy Diwali!', burst = false }) {
+export default function ActionButton({ text = 'Wish', message = 'Happy Diwali!', burst = false, type }) {
   const ctx = useContext(PopupContext)
 
   const handleClick = () => {
@@ -29,6 +29,7 @@ export default function ActionButton({ text = 'Wish', message = 'Happy Diwali!',
 
   return (
     <motion.button
+      type={type}
       whileTap={{ scale: 0.95 }}
       className="action-btn"
       onClick={handleClick}

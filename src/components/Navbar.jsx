@@ -17,7 +17,8 @@ export default function Navbar() {
     if (window.dispatchEvent) {
       window.dispatchEvent(new CustomEvent('firework-burst'));
     }
-    setTimeout(() => setShowGift(false), 6000);
+    // Keep the gift visible a bit longer so the celebratory message stays (7s)
+    setTimeout(() => setShowGift(false), 7000);
   };
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
@@ -64,7 +65,7 @@ export default function Navbar() {
       {/* ✅ Gift Popup */}
       {showGift && (
         <div className="gift-overlay">
-          <div className="gift-box">
+          <div className="gift-box" role="dialog" aria-modal="true">
             {giftOpened && <ParticleEffect />}
             {!giftOpened ? (
               <>

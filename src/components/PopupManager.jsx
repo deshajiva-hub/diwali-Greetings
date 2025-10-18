@@ -15,8 +15,8 @@ function PopupManager({ children }) {
       setPopups((p) => [...p, { id, text: '✨ There is something special for you! Visit the Secret page! ✨', type: 'secret' }])
       setTimeout(() => {
         setPopups((p) => p.filter(x => x.id !== id))
-      }, 4000)
-    }, 10000)
+      }, 5000)
+    }, 8000)
     return () => clearInterval(interval)
   }, [location.pathname])
 
@@ -25,7 +25,7 @@ function PopupManager({ children }) {
     setPopups([{ id, text }]) // Only one popup at a time
     setTimeout(() => {
       setPopups([])
-    }, 1200)
+    }, 5000)
   }, [])
 
   return (

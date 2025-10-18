@@ -18,13 +18,24 @@ export default function Secret() {
   const handleAccess = () => {
     if (code === correctCode) {
       setAccess(true);
-      setTimeout(() => showPopup("🎆 You’re special! 🎆"), 2000);
-      setTimeout(() => showPopup("🪔 Wishing you endless light & joy! 🪔"), 4000);
-      setTimeout(() => showPopup("💛 You mean a lot to me 💛"), 6000);
+      // Start recurring popups sequence
+      showPopupSequence()
     } else {
       alert("Wrong code! Try again 😊");
     }
   };
+
+  // show messages first then show next after the popup fades; repeat every 4-5s
+  const showPopupSequence = () => {
+    let i = 0
+    const seq = () => {
+      if (!access && i > 0) return // stop if locked again
+      showPopup(quotes[i % quotes.length])
+      i++
+      setTimeout(seq, 4500)
+    }
+    seq()
+  }
 
   const showPopup = (text) => {
     setPopups((prev) => [...prev, text]);
@@ -65,26 +76,13 @@ export default function Secret() {
           >
             🪔 Happy Diwali, My Special One! 🪔
           </motion.h1>
-          <p className="message">{quotes[page]}</p>
-
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 16, margin: '18px 0' }}>
-            <button disabled={page === 0} onClick={() => setPage(page - 1)}>
-              ◀ Previous
-            </button>
-            <button disabled={page === quotes.length - 1} onClick={() => setPage(page + 1)}>
-              Next ▶
-            </button>
+          <div style={{ minHeight: 140 }}>
+            {/* The page shows messages automatically via popups; keep a static area to display the latest quote */}
+            <p className="message">{quotes[page]}</p>
           </div>
 
           {popups.map((msg, i) => (
-            <motion.div
-              key={i}
-              className="popup"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
-            >
+            <motion.div key={i} className="popup" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
               {msg}
             </motion.div>
           ))}

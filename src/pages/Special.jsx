@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import { useNavigate } from 'react-router-dom'
 import { motion } from "framer-motion";
 import ActionButton from "../components/ActionButton";
 
 export default function Special() {
   const [showGiftReady, setShowGiftReady] = useState(false);
+  const navigate = useNavigate()
   return (
     <div className="page special">
       <motion.h1
@@ -27,11 +29,11 @@ export default function Special() {
           <button
             style={{ background: '#ffb84d', color: '#fff', border: 'none', borderRadius: '12px', padding: '10px 22px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer', boxShadow: '0 2px 8px #ffd36b55' }}
             onClick={() => {
-              setShowGiftReady(true);
-              setTimeout(() => setShowGiftReady(false), 1800);
+              // navigate to the video page which auto-plays and returns
+              navigate('/special/video')
             }}
           >
-            Surprise
+            Watch Special
           </button>
         </div>
         {showGiftReady && (
