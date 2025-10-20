@@ -5,7 +5,13 @@ import ParticleEffect from './ParticleEffect'
 export default function Navbar() {
   const [showGift, setShowGift] = useState(false);
   const [giftOpened, setGiftOpened] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false); // dropdown toggle
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // 📝 Message used for display and timing (centralized)
+  const giftMessage = `May your life be filled with
+✨ the brightness of a thousand diyas,
+🍯 the sweetness of every mithai,
+💫 and infinite joy & prosperity!`;
 
   const handleGift = () => {
     setShowGift(true);
@@ -17,8 +23,12 @@ export default function Navbar() {
     if (window.dispatchEvent) {
       window.dispatchEvent(new CustomEvent('firework-burst'));
     }
-    // Keep the gift visible a bit longer so the celebratory message stays (7s)
-    setTimeout(() => setShowGift(false), 7000);
+
+    // ⏳ Timing based on word count
+    const wordCount = giftMessage.trim().split(/\s+/).length;
+    const displayTime = Math.max(wordCount * 250, 4000); // At least 6 seconds
+
+    setTimeout(() => setShowGift(false), displayTime);
   };
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
@@ -28,7 +38,7 @@ export default function Navbar() {
       <nav className="navbar">
         {/* LEFT */}
         <div className="nav-left">
-          <Link to="/" className="brand">🪔 Diwali Card</Link>
+          <Link to="/" className="brand">🪔 Happy Diwali</Link>
         </div>
 
         {/* CENTER - Gift */}
@@ -56,16 +66,46 @@ export default function Navbar() {
         <div className={`nav-dropdown ${menuOpen ? 'show-menu' : ''}`}>
           <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
           <Link to="/animation" onClick={() => setMenuOpen(false)}>Animation</Link>
-          <Link to="/special" onClick={() => setMenuOpen(false)}>Special</Link>
-          <Link to="/secret" onClick={() => setMenuOpen(false)}>Secret</Link>
-          <Link to="/wishes" onClick={() => setMenuOpen(false)}>Wishes</Link>
+          <Link to="/special" onClick={() => setMenuOpen(false)}>Diwali </Link>
+          <Link to="/secret" onClick={() => setMenuOpen(false)}>Special</Link>
         </div>
       </nav>
 
       {/* ✅ Gift Popup */}
       {showGift && (
-        <div className="gift-overlay">
-          <div className="gift-box" role="dialog" aria-modal="true">
+        <div
+          className="gift-overlay"
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            height: '100vh',
+            width: '100vw',
+            backgroundColor: 'rgba(0, 0, 0, 0.6)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999,
+            overflow: 'hidden',
+            padding: '10px',
+          }}
+        >
+          <div className="gift-box" role="dialog" aria-modal="true" style={{
+            background: '#fffbe6',
+            padding: '20px clamp(20px, 5vw, 40px)',
+            borderRadius: '16px',
+            width: '100%',
+            maxWidth: 'min(90vw, 500px)',
+            textAlign: 'center',
+            position: 'relative',
+            boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            overflowY: 'auto',
+            maxHeight: '90vh'
+          }}>
             {giftOpened && <ParticleEffect />}
             {!giftOpened ? (
               <>
@@ -105,36 +145,58 @@ export default function Navbar() {
               </>
             ) : (
               <>
+                <button
+                  onClick={() => setShowGift(false)}
+                  aria-label="Close message"
+                  style={{
+                    position: 'absolute',
+                    top: 10,
+                    right: 15,
+                    background: 'transparent',
+                    border: 'none',
+                    fontSize: '1rem',
+                    cursor: 'pointer',
+                    color: '#000',
+                    zIndex: 10
+                  }}
+                >
+                  ❌
+                </button>
+
                 <span style={{
                   fontSize: 'clamp(3rem, 10vw, 4.5rem)',
                   marginBottom: 'clamp(10px, 2vw, 15px)',
                   animation: 'celebrate 0.5s ease, float 2s ease-in-out infinite'
                 }}>🎉</span>
+
                 <h2 style={{
                   fontSize: 'clamp(1.5rem, 4vw, 2rem)',
                   color: '#7a2b00',
-                  margin: '0 0 clamp(10px, 2vw, 15px) 0',
+                  marginBottom: 'clamp(12px, 2vw, 20px)',
                   fontFamily: 'Merienda, cursive',
-                  animation: 'glowText 2s ease-in-out infinite',
-                  padding: '0 10px'
+                  animation: 'glowText 2s ease-in-out infinite,fadeInup 4s',
+                  padding: '0 10px',
+                  textAlign: 'center',
+                  position:"relative"
                 }}>
                   Happy Diwali!
                 </h2>
-                <span style={{
+
+                <p style={{
                   fontSize: 'clamp(1rem, 2.5vw, 1.2rem)',
                   color: '#945e3d',
                   lineHeight: '1.6',
                   width: '100%',
-                  maxWidth: 'min(400px, 90%)',
+                  maxWidth: 'min(420px, 90%)',
                   margin: '0 auto',
                   padding: '0 clamp(10px, 2vw, 20px)',
-                  animation: 'fadeInUp 1s ease-out'
+                  animation: 'fadeInUp 4s ease-out',
+                  whiteSpace: 'pre-line',
+                  textAlign: 'center',
+                  position:"relative"
                 }}>
-                  May your life be filled with<br />
-                  ✨ The brightness of a thousand diyas<br />
-                  🍯 The sweetness of every mithai<br />
-                  💫 And infinite joy & prosperity!
-                </span>
+                  {giftMessage}
+                </p>
               </>
             )}
           </div>

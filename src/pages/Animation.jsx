@@ -16,12 +16,15 @@ export default function Animation() {
       </motion.h1>
 
       <div className="fireworks">
-        {[...Array(6)].map((_, i) => (
+        {[
+          { x: -80 }, { x: -40 }, { x: -10 }, { x: 0 }, { x: 10 }, { x: 40 }, { x: 80 }, { x: -20 }, { x: 20 }, { x: 0 }
+        ].map((cfg, i) => (
           <motion.div
             key={i}
             className="spark"
-            animate={{ y: [-10, -100, 0], opacity: [1, 0, 0.5] }}
-            transition={{ repeat: Infinity, duration: 2, delay: i * 0.3 }}
+            initial={{ x: cfg.x * 0.15, y: 0, opacity: 1 }}
+            animate={{ x: [cfg.x * 0.15, cfg.x, cfg.x * 0.2], y: [0, -140 - Math.abs(cfg.x), -10], opacity: [1, 0.2, 0] }}
+            transition={{ repeat: Infinity, duration: 1.6 + (i % 3) * 0.3, delay: i * 0.12, ease: 'easeOut' }}
           />
         ))}
       </div>
