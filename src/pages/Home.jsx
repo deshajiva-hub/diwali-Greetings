@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { funnyShayaris } from "../funnyShayaris";
 import { motion } from "framer-motion";
 import ActionButton from "../components/ActionButton";
+import SocialMediaPopup from "../components/SocialMediaPopup"; // Import the new popup
+
 
 function Home() {
   const [searchParams] = useSearchParams();
@@ -10,6 +12,8 @@ function Home() {
   const [sender, setSender] = useState(inviter || "Desh Raj");
   const [shayariIdx, setShayariIdx] = useState(0);
   const [showShareModal, setShowShareModal] = useState(false); // New state to control modal visibility
+  const [showSocialPopup, setShowSocialPopup] = useState(true); // State to control social media popup visibility
+
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -271,6 +275,8 @@ function Home() {
           </div>
         </div>
       )}
+          {/* Share Modal */}
+      <SocialMediaPopup showPopup={showSocialPopup} onClose={() => setShowSocialPopup(false)} />
     </div>
   );
 }

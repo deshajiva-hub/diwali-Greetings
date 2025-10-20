@@ -30,10 +30,10 @@ export default function App() {
           <div className="content" style={{ position: "relative", zIndex: 1 }}>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/animation" element={<Animation />} />
-              <Route path="/special" element={<Special />} />
+              <Route path="/lights" element={<Animation />} />
+              <Route path="/diwali" element={<Special />} />
               <Route path="/special/video" element={<SpecialVideo />} />
-              <Route path="/secret" element={<Secret />} />
+              <Route path="/special" element={<Secret />} />
               {/* <Route path="/wishes" element={<Messages />} /> */}
             </Routes>
           </div>

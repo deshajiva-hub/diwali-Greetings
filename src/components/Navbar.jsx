@@ -65,9 +65,9 @@ export default function Navbar() {
         {/* Dropdown Menu */}
         <div className={`nav-dropdown ${menuOpen ? 'show-menu' : ''}`}>
           <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
-          <Link to="/animation" onClick={() => setMenuOpen(false)}>Animation</Link>
-          <Link to="/special" onClick={() => setMenuOpen(false)}>Diwali </Link>
-          <Link to="/secret" onClick={() => setMenuOpen(false)}>Special</Link>
+          <Link to="/lights" onClick={() => setMenuOpen(false)}>Lights</Link>
+          <Link to="/diwali" onClick={() => setMenuOpen(false)}>Diwali </Link>
+          <Link to="/special" onClick={() => setMenuOpen(false)}>Special</Link>
         </div>
       </nav>
 
